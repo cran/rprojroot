@@ -1,3 +1,14 @@
+## ----setup, include = FALSE---------------------------------------------------
+# The code in this vignette needs withr, a suggested package
+has_withr <- requireNamespace("withr", quietly = TRUE)
+knitr::opts_chunk$set(eval = has_withr)
+
+## ----no-withr, eval = !has_withr, echo = FALSE, results = "asis"--------------
+# cat(
+#   "**Note:** The code in this vignette was not evaluated,",
+#   "because the withr package is not installed.\n"
+# )
+
 ## -----------------------------------------------------------------------------
 basename(getwd())
 
@@ -104,7 +115,7 @@ R
 R()
 })
 
-## ----eval = (Sys.getenv("IN_PKGDOWN") != "")----------------------------------
+## ----eval = has_withr && (Sys.getenv("IN_PKGDOWN") != "")---------------------
 # # Define a function that computes file paths below the current root
 # F <- is_r_package$make_fix_file()
 # F
@@ -112,7 +123,7 @@ R()
 # # Show contents of the NAMESPACE file in our project
 # readLines(F("NAMESPACE"))
 
-## ----eval = (Sys.getenv("IN_PKGDOWN") != "")----------------------------------
+## ----eval = has_withr && (Sys.getenv("IN_PKGDOWN") != "")---------------------
 # # Print the size of the namespace file, working directory outside the project
 # withr::with_dir(
 #   "../..",
